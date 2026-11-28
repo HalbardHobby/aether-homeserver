@@ -25,14 +25,17 @@ services:
   
   # Reverse proxy for internal use applications
   private_caddy:
-    image: caddybuilds/caddy-cloudflare:alpine
+    build: .
     container_name: private_caddy
     restart: unless-stopped
     volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
       - $CADDYFILE:/etc/caddy/Caddyfile
       - caddy_data:/data
       - caddy_config:/config
     environment:
+      - CADDY_INGRESS_NETWORKS=private_proxy_network
+      - CADDY_DOCKER_CADDYFILE_PATH=/etc/caddy/Caddyfile
       - CLOUDFLARE_API_TOKEN=$CLOUD_FLARE_TOKEN
     depends_on:
       - tailscale
