@@ -20,6 +20,10 @@ services:
     networks:
       - private_proxy_network
       - service
+    labels:
+      caddy: remember.the.randomaether.com
+      caddy.reverse_proxy: "{{upstreams 2283}}"
+      caddy.import: cloudflare
 
   immich-machine-learning:
     container_name: immich_machine_learning

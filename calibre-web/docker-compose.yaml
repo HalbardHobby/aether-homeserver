@@ -15,6 +15,10 @@ services:
     restart: unless-stopped
     networks:
       - private_proxy_network
+    labels:
+      caddy: read.the.randomaether.com
+      caddy.reverse_proxy: "{{upstreams 8083}}"
+      caddy.import: cloudflare
 
 networks:
   private_proxy_network:

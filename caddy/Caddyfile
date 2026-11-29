@@ -6,33 +6,9 @@
   }
 }
 
-# Audiobookshelf
-listen.the.randomaether.com {
-  reverse_proxy audiobookshelf
-  import cloudflare
-}
- 
-# calibre-web
-look.the.randomaether.com {
-  reverse_proxy calibre-web:8083
-  import cloudflare
-}
-
 # homepage
 the.randomaether.com {
   reverse_proxy homepage:3000
-  import cloudflare
-}
-
-# immich
-remember.the.randomaether.com {
-  reverse_proxy immich:2283
-  import cloudflare
-}
-
-# jellyfin
-watch.the.randomaether.com {
-  reverse_proxy jellyfin:8096
   import cloudflare
 }
 

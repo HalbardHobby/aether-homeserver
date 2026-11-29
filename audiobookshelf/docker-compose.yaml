@@ -12,6 +12,10 @@ services:
       - TZ=$AUDIOBOOKSHELF_TZ
     networks:
       - private_proxy_network
+    labels:
+      caddy: listen.the.randomaether.com
+      caddy.reverse_proxy: "{{upstreams}}"
+      caddy.import: cloudflare
 
 networks:
   private_proxy_network:
