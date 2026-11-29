@@ -2,12 +2,16 @@
   tls {
     # Set the ACME DNS challenge provider to use Cloudflare for all sites
     dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-    resolvers 1.1.1.1
+    
+    # Using multiple resolvers to avoid having to wait for the top level propagation
+    resolvers 1.1.1.1 108.162.193.63 172.64.33.63 173.245.59.63 162.159.38.232 108.162.194.232 172.64.34.232
+    propagation_timeout 5m
+    propagation_delay 15s
   }
 }
 
 # homepage
-the.randomaether.com {
+home.randomaether.com {
   reverse_proxy homepage:3000
   import cloudflare
 }
@@ -17,13 +21,13 @@ control.the.randomaether.com {
   reverse_proxy n8n:5678
   import cloudflare
 }
- 
+
 # open-webui
 commune.the.randomaether.com {
   reverse_proxy 100.65.248.51:3000
   import cloudflare
 }
- 
+
 # portainer
 weave.the.randomaether.com {
   reverse_proxy portainer:9443 {
