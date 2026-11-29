@@ -1,6 +1,7 @@
 services:
   authentik:
     image: ghcr.io/goauthentik/server:2026.8.7
+    container_name: authentik_server
     restart: unless-stopped
     command: server
     depends_on:
@@ -27,6 +28,7 @@ services:
 
   worker:
     image: ghcr.io/goauthentik/server:2026.8.7
+    container_name: authentik_worker
     restart: unless-stopped
     command: worker
     depends_on:
@@ -51,6 +53,7 @@ services:
 
   postgresql:
     image: docker.io/library/postgres:16-alpine
+    container_name: authentik_postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_NAME}
