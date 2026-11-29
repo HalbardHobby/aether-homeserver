@@ -23,6 +23,17 @@ services:
       POSTGRES_SERVER: postgres
       POSTGRES_PORT: 5432
       POSTGRES_DB: $DB_DATABASE_NAME
+      # Variables para flujo OIDC a travez de Authentik
+      OIDC_AUTH_ENABLED: true
+      OIDC_PROVIDER_NAME: authentik
+      OIDC_CONFIGURATION_URL: $OIDC_CONFIGURATION_URL
+      OIDC_CLIENT_ID: $OIDC_CLIENT_ID
+      OIDC_CLIENT_SECRET: $OIDC_CLIENT_SECRET
+      OIDC_GROUPS_CLAIM: entitlements
+      OIDC_USER_GROUP: mealie-users
+      OIDC_ADMIN_GROUP: mealie-admins
+      OIDC_AUTO_REDIRECT: true
+      OIDC_REMEMBER_ME: true
     depends_on:
       postgres:
         condition: service_healthy
