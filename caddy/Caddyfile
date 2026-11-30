@@ -16,12 +16,6 @@ home.randomaether.com {
   import cloudflare
 }
 
-# n8n
-control.the.randomaether.com {
-  reverse_proxy n8n:5678
-  import cloudflare
-}
-
 # open-webui
 commune.the.randomaether.com {
   reverse_proxy 100.65.248.51:3000

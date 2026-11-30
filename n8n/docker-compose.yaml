@@ -16,6 +16,25 @@ services:
       - ${LOCAL_FILES}:/files
     networks:
       - private_proxy_network
+    labels:
+      caddy: control.the.randomaether.com
+      caddy.import: cloudflare
+      caddy.@public.path: /webhook/* /webhook-waiting/* /form/* /form-waiting/* /mcp/* /api/v1/*
+      
+      # Authentik outpost endpoints (login redirect/callback)
+      caddy.handle_0: /outpost.goauthentik.io/*
+      caddy.handle_0.reverse_proxy: http://authentik_server:9000
+
+      # Public paths: no auth
+      caddy.handle_1: "@public"
+      caddy.handle_1.reverse_proxy: "{{upstreams 5678}}"
+
+      # Everything else: Authentik first
+      caddy.handle_2.forward_auth: http://authentik_server:9000
+      caddy.handle_2.forward_auth.uri: /outpost.goauthentik.io/auth/caddy
+      caddy.handle_2.forward_auth.copy_headers: X-Authentik-Username X-Authentik-Groups X-Authentik-Email X-Authentik-Name X-Authentik-Uid
+      caddy.handle_2.forward_auth.trusted_proxies: private_ranges
+      caddy.handle_2.reverse_proxy: "{{upstreams 5678}}"
 
 networks:
   private_proxy_network:
