@@ -22,7 +22,7 @@ services:
       - private_proxy_network
       - service
     labels:
-      caddy: sign.randomaether.com
+      caddy: bind.randomaether.com
       caddy.reverse_proxy: "{{upstreams 9000}}"
       caddy.import: cloudflare
 
