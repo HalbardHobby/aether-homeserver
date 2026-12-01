@@ -17,7 +17,7 @@ services:
     networks:
       - private_proxy_network
     labels:
-      caddy: control.the.randomaether.com
+      caddy: puppet.the.randomaether.com
       caddy.import: cloudflare
       caddy.@public.path: /webhook/* /webhook-waiting/* /form/* /form-waiting/* /mcp/* /api/v1/*
       

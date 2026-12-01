@@ -15,7 +15,7 @@ services:
       PUID: $MEALIE_PUID
       PGID: $MEALIE_PGID
       TZ: $MEALIE_TZ
-      BASE_URL: cook.the.randomaether.com
+      BASE_URL: brew.the.randomaether.com
       # Database Settings
       DB_ENGINE: postgres
       POSTGRES_USER: $DB_USERNAME
@@ -41,7 +41,7 @@ services:
       - service
       - private_proxy_network
     labels:
-      caddy: cook.the.randomaether.com
+      caddy: brew.the.randomaether.com
       caddy.reverse_proxy: "{{upstreams 9000}}"
       caddy.import: cloudflare
 
