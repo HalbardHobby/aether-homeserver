@@ -1,7 +1,7 @@
 ---
 services:
   calibre-web:
-    image: crocodilestick/calibre-web-automated:v4.0.8
+    image: ghcr.io/new-usemame/calibre-web-nextgen:v4.1.76
     container_name: calibre-web-automated
     restart: unless-stopped
     environment:
