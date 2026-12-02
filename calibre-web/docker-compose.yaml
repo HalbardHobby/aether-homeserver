@@ -1,18 +1,16 @@
 ---
 services:
   calibre-web:
-    image: lscr.io/linuxserver/calibre-web:latest
-    container_name: calibre-web
+    image: crocodilestick/calibre-web-automated:v4.0.8
+    container_name: calibre-web-automated
+    restart: unless-stopped
     environment:
       - PUID=$CALIBRE_PUID
       - PGID=$CALIBRE_PGID
       - TZ=$CALIBRE_TZ
-      - DOCKER_MODS=linuxserver/mods:universal-calibre|linuxserver/mods:calibre-web-dtrpg-metadata #optional
-      - OAUTHLIB_RELAX_TOKEN_SCOPE=1 #optional
     volumes:
       - $CALIBRE_CONFIG:/config
-      - $CALIBRE_LIBRARY:/books
-    restart: unless-stopped
+      - $CALIBRE_LIBRARY:/calibre-library
     networks:
       - private_proxy_network
     labels:
