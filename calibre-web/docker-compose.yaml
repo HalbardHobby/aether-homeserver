@@ -1,7 +1,7 @@
 ---
 services:
   calibre-web:
-    image: ghcr.io/new-usemame/calibre-web-nextgen:v4.1.76
+    image: ghcr.io/halbardhobby/calibre-web-nextgen:readfmt
     container_name: calibre-web-automated
     restart: unless-stopped
     environment:
