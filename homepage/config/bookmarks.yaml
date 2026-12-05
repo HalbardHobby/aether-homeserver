@@ -18,7 +18,13 @@
         - icon: digitalocean.png
           href: https://cloud.digitalocean.com
 
-- Entertainment:
+- Elsewhere:
+    - GitHub:
+        - icon: github.png
+          href: "{{HOMEPAGE_VAR_REPO_URL}}"
+    - Netwatch:
+        - icon: unifi.png
+          href: https://unifi.ui.com
     - YouTube:
-        - abbr: YT
-          href: https://youtube.com/
+        - icon: youtube.png
+          href: https://youtube.com

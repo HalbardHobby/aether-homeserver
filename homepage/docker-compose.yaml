@@ -4,14 +4,32 @@ services:
     image: ghcr.io/gethomepage/homepage:latest
     container_name: homepage
     volumes:
-      - $HOMEPAGE_CONFIG:/app/config # Make sure your local config directory exists
-      - /var/run/docker.sock:/var/run/docker.sock # (optional) For docker integrations
+      - ./config:/app/config # Make sure your local config directory exists
+      - /var/run/docker.sock:/var/run/docker.sock:ro # (optional) For docker integrations
     environment:
-      HOMEPAGE_ALLOWED_HOSTS: the.randomaether.com,aether # required, may need port. See gethomepage.dev/installation/#homepage_allowed_hosts
       PUID: $PUID
       PGID: $PGID
+      HOMEPAGE_ALLOWED_HOSTS: home.randomaether.com
+      HOMEPAGE_VAR_DOMAIN: randomaether.com
+      HOMEPAGE_VAR_REPO_URL: ${REPO_URL}
+      HOMEPAGE_VAR_JELLYFIN_KEY: ${JELLYFIN_KEY}
+      HOMEPAGE_VAR_ABS_KEY: ${ABS_KEY}
+      HOMEPAGE_VAR_CALIBRE_USER: ${CALIBRE_USER}
+      HOMEPAGE_VAR_CALIBRE_PASS: ${CALIBRE_PASS}
+      HOMEPAGE_VAR_IMMICH_KEY: ${IMMICH_KEY}
+      HOMEPAGE_VAR_ROMM_KEY: ${ROMM_KEY}
+      HOMEPAGE_VAR_MEALIE_KEY: ${MEALIE_KEY}
+      HOMEPAGE_VAR_TAILSCALE_DEVICE_ID: ${TAILSCALE_DEVICE_ID}
+      HOMEPAGE_VAR_TAILSCALE_KEY: ${TAILSCALE_KEY}
+      HOMEPAGE_VAR_AUTHENTIK_KEY: ${AUTHENTIK_KEY}
+      HOMEPAGE_VAR_PORTAINER_KEY: ${PORTAINER_KEY}
+      HOMEPAGE_VAR_GRAFANA_USER: ${GRAFANA_USER}
+      HOMEPAGE_VAR_GRAFANA_PASS: ${GRAFANA_PASS}
     networks:
       - private_proxy_network
+    labels:
+      caddy: home.randomaether.com
+      caddy.reverse_proxy: "{{upstreams 3000}}"
 
 networks:
   private_proxy_network:

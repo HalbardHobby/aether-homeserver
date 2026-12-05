@@ -10,18 +10,6 @@
   }
 }
 
-# homepage
-home.randomaether.com {
-  reverse_proxy homepage:3000
-  import cloudflare
-}
-
-# open-webui
-commune.the.randomaether.com {
-  reverse_proxy 100.65.248.51:3000
-  import cloudflare
-}
-
 # portainer
 weave.the.randomaether.com {
   reverse_proxy portainer:9443 {

@@ -2,12 +2,34 @@
 # For configuration options and examples, please see:
 # https://gethomepage.dev/configs/info-widgets/
 
+- greeting:
+    text_size: xl
+    text: AETHER // MINISTRY OF SILLY SERVICES
+
 - resources:
     cpu: true
     memory: true
+    #disk: /           # add your data disk once it is mounted into the container
     cputemp: true
-    tempmax: 100 # optional, maximum cpu temp
+    tempmin: 0
+    tempmax: 100
+    units: metric
+    uptime: true
 
 - search:
-    provider: duckduckgo
+    provider: ecosia
     target: _blank
+
+- openmeteo:
+    label: Bochum
+    latitude: 51.4818
+    longitude: 7.2162
+    timezone: Europe/Berlin
+    units: metric
+    cache: 15
+
+- datetime:
+    format:
+      dateStyle: medium
+      timeStyle: short
+      hourCycle: h23

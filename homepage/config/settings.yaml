@@ -2,7 +2,7 @@
 # For configuration options and examples, please see:
 # https://gethomepage.dev/configs/settings/
 
-title: The Aetheric Rudder
+title: Aether SAnctum // Ministry of Silly Services
 description: If something goes wrong, blame the Astro-Mechs, then the Tech-Priests.
 
 background:
@@ -16,23 +16,16 @@ theme: dark
 
 statusStyle: "dot"
 
-useEqualHeights: true
+# Order here is the order on the page.
+# "row" groups span the full width; the others sit side by side.
 layout:
-  Multimedia:
-    style: row
-    columns: 4
-  Platform:
-    header: false
-    style: row
-    columns: 2
-    Infrastructure:
-      Reverse Proxy:
-        style: row
-        columns: 2
-      AdBlock:
-        style: row
-        columns: 3
-
-providers:
-  openweathermap: openweathermapapikey
-  weatherapi: weatherapiapikey
+  - The Archives:
+      style: row
+      columns: 4
+  - Engine Room:
+      style: row
+      columns: 5
+  - The Workshop:
+      style: column
+  - Machine Spirits:
+      style: column
